@@ -73,7 +73,7 @@ See [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) for a full inventory and 
 
 - **Low Source Resolution**: `Assault018_x264.mp4` is 320×240 with x264 compression and motion blur during rapid contact (`pilot_f02`).
 - **Manual Pilot Stage**: Annotations are currently template-based and manual; no automated detection or tracking models are integrated yet.
-- **CPU-Only Torch in Current Environment**: While an NVIDIA GeForce RTX 5060 (CUDA 13.1 driver) is present on the host, the current Conda environment has CPU-only PyTorch (`2.11.0+cpu`) and lacks `torchvision` and `ultralytics`.
+- **CPU-Only Torch in Global Conda**: The host's global Conda environment has CPU-only PyTorch; GPU execution requires the project-local `.venv` (Python 3.10.11) configured with `requirements-gpu.txt`.
 - **Single-Video Hardcoding**: Existing scripts target `videos/Assault018_x264.mp4` and fixed pilot frame windows.
 
 ---
@@ -86,11 +86,13 @@ See [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) for a full inventory and 
    cd crime-data-model
    ```
 
-2. **Create a Python virtual environment** (recommended) and install current dependencies:
+2. **Create a Python 3.10 virtual environment** and install dependencies:
    ```powershell
-   python -m venv .venv
+   py -3.10 -m venv .venv
    .\.venv\Scripts\Activate.ps1
+   python -m pip install --upgrade pip
    pip install -r requirements.txt
+   pip install -r requirements-gpu.txt
    ```
 
 3. **Place source video** at `videos/Assault018_x264.mp4` and run the existing extraction scripts:

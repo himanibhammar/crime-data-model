@@ -1,2 +1,3 @@
-# Core dependency for video processing and frame extraction
-opencv-python>=4.8.0
+# Core dependencies for video processing, frame extraction, and contact sheets
+opencv-python>=4.8.0,<6.0.0
+numpy>=2.0.0,<3.0.0

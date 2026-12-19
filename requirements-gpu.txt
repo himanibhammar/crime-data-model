@@ -1,0 +1,7 @@
+# GPU-accelerated PyTorch dependencies (CUDA 12.8 runtime for NVIDIA RTX 5060)
+# Install after core requirements with:
+#   pip install -r requirements-gpu.txt
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128

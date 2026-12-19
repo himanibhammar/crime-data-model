@@ -26,9 +26,10 @@ This document records the verified state of `crime-data-model` following initial
 ### Local Data & Environment Findings (Excluded from Git)
 - `videos/Assault018_x264.mp4` (~1.06 MB, 320×240, 30 FPS, ~12s).
 - `frames/` and `intermediate_frames/` (plus `intermediate_frames/frame_076_t2.533s.zip`).
-- Host Python: `3.13.11` (Conda base at `D:\Conda\python.exe`, no project-local `.venv`).
-- Installed packages include `opencv-python` (`cv2 5.0.0`), `numpy 2.4.2`, `pandas 2.3.3`, `openpyxl 3.1.5`, `scipy 1.17.1`, and `torch 2.11.0+cpu` (`cuda_available=False`). `torchvision` and `ultralytics` are not installed.
-- Host GPU: `NVIDIA GeForce RTX 5060` (8,151 MiB VRAM, Driver `592.19`, CUDA `13.1`).
+- Project environment: `.venv/` (excluded from Git) created with Python `3.10.11` (`C:\Users\Himani Bhammar\AppData\Local\Programs\Python\Python310\python.exe`).
+- Verified packages in `.venv`: `torch==2.11.0+cu128`, `torchvision==0.26.0+cu128`, `opencv-python==5.1.0.95`, `numpy==2.2.6`.
+- Host GPU verified in `.venv`: `NVIDIA GeForce RTX 5060 Laptop GPU` (7.96 GiB total VRAM, Driver `592.19`, PyTorch CUDA runtime `12.8`, `torch.cuda.is_available() == True`).
+- Note: `ultralytics` and detection/tracking frameworks are intentionally not installed yet (deferred to Stage 2).
 
 ---
 
@@ -52,7 +53,7 @@ This document records the verified state of `crime-data-model` following initial
 ## 3. What Remains Unimplemented
 
 1. Ground-truth completion of the 5-frame pilot CSVs (`pilot_f01`–`pilot_f05`).
-2. Dedicated project virtual environment with CUDA-enabled PyTorch, `torchvision`, and `ultralytics`.
+2. Schema validation script for `annotation_pilot/` CSVs.
 3. Automated object detection (e.g., YOLO) and cross-frame tracking (e.g., ByteTrack) for stable `entity_id` assignment.
 4. Automated attribute/posture estimation and uncertainty/confidence scoring.
 5. Automated Subject–Predicate–Object scene graph generation and temporal action interval detection.
