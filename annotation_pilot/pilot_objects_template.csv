@@ -1,0 +1,9 @@
+frame_id,image_filename,frame_index,timestamp_seconds,entity_id,category,subcategory,bbox_xmin,bbox_ymin,bbox_xmax,bbox_ymax,image_width,image_height,visible_posture,occlusion_level,uncertainty_flag,confidence_score,annotator_notes
+pilot_f01,frame_054_t1.800s.jpg,54,1.800,person_1,person,adult,50,30,85,115,320,240,standing_upright,none,0,0.95,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Person 1 walking on sidewalk
+pilot_f01,frame_054_t1.800s.jpg,54,1.800,person_2,person,adult,42,40,70,110,320,240,standing_upright,partial,0,0.90,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Person 2 emerging from doorway
+pilot_f01,frame_054_t1.800s.jpg,54,1.800,vehicle_van,vehicle,van,160,25,320,180,320,240,stationary,partial,0,0.99,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Parked white utility van
+pilot_f01,frame_054_t1.800s.jpg,54,1.800,sidewalk_1,surface,sidewalk,10,30,220,240,320,240,static,none,0,0.98,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Concrete sidewalk pavement
+pilot_f02,frame_062_t2.067s.jpg,62,2.067,,,,,,,,320,240,,,,,
+pilot_f03,frame_066_t2.200s.jpg,66,2.200,,,,,,,,320,240,,,,,
+pilot_f04,frame_072_t2.400s.jpg,72,2.400,,,,,,,,320,240,,,,,
+pilot_f05,frame_080_t2.667s.jpg,80,2.667,,,,,,,,320,240,,,,,

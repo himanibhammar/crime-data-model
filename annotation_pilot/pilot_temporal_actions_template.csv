@@ -1,0 +1,9 @@
+action_id,source_video,start_frame_index,end_frame_index,start_timestamp_seconds,end_timestamp_seconds,subject_entity_id,target_entity_id,action_label,confidence_score,uncertainty_flag,annotator_notes
+act_001,Assault018_x264.mp4,45,54,1.500,1.800,person_1,sidewalk_1,walking_forward,0.95,0,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Continuous walking along sidewalk
+act_002,Assault018_x264.mp4,48,54,1.600,1.800,person_2,sidewalk_1,emerging_from_entrance,0.90,0,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Moving through doorway onto pavement
+act_003,Assault018_x264.mp4,55,60,1.833,2.000,person_2,person_1,rapid_approach,0.88,0,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Rapid closing of spatial gap
+act_004,Assault018_x264.mp4,61,64,2.033,2.133,person_2,person_1,physical_contact_convergence,0.80,1,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Overlapping silhouettes with contact
+act_005,Assault018_x264.mp4,65,68,2.167,2.267,person_1,sidewalk_1,falling_to_ground,0.92,0,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Body descending to pavement surface
+act_006,Assault018_x264.mp4,69,75,2.300,2.500,person_1,sidewalk_1,lying_prone,0.98,0,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Static recumbent position on pavement
+act_007,Assault018_x264.mp4,70,75,2.333,2.500,person_2,person_1,bending_over,0.85,0,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Torso bent downward toward prone subject
+act_008,Assault018_x264.mp4,76,81,2.533,2.700,person_2,person_1,walking_away_from,0.95,0,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Striding northward away from subject

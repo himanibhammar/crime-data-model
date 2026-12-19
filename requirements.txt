@@ -1,0 +1,2 @@
+# Core dependency for video processing and frame extraction
+opencv-python>=4.8.0

@@ -1,0 +1,9 @@
+frame_id,image_filename,timestamp_seconds,relationship_id,subject_entity_id,predicate,object_entity_id,relationship_category,confidence_score,uncertainty_flag,annotator_notes
+pilot_f01,frame_054_t1.800s.jpg,1.800,rel_001,person_1,standing_on,sidewalk_1,spatial,0.95,0,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Subject standing on ground
+pilot_f01,frame_054_t1.800s.jpg,1.800,rel_002,person_2,facing,person_1,directional,0.85,0,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Both figures oriented toward each other
+pilot_f01,frame_054_t1.800s.jpg,1.800,rel_003,person_1,near,person_2,spatial,0.90,0,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Proximity within ~1-2 meters
+pilot_f01,frame_054_t1.800s.jpg,1.800,rel_004,vehicle_van,parked_beside,sidewalk_1,spatial,0.98,0,ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH: Stationary parked vehicle
+pilot_f02,frame_062_t2.067s.jpg,2.067,rel_005,,,,,,,
+pilot_f03,frame_066_t2.200s.jpg,2.200,rel_006,,,,,,,
+pilot_f04,frame_072_t2.400s.jpg,2.400,rel_007,,,,,,,
+pilot_f05,frame_080_t2.667s.jpg,2.667,rel_008,,,,,,,

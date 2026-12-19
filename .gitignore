@@ -1,0 +1,66 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE & OS temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Model weights & checkpoints
+*.pt
+*.pth
+*.onnx
+*.engine
+*.weights
+*.ckpt
+*.safetensors
+
+# Large source videos
+videos/
+*.mp4
+*.avi
+*.mkv
+*.mov
+
+# Generated frame collections & archives
+frames/
+intermediate_frames/
+scripts/intermediate_frames/
+*.zip
+
+# Temporary outputs & logs
+tmp/
+temp/
+logs/
+*.log
+outputs/
+runs/
+
+# Local machine-specific configuration, secrets, and API keys
+.env
+.env.*
+*.local.json
+*.local.yaml
+*.key
+*.pem
+*credentials*
+*secret*
