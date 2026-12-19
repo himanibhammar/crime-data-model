@@ -23,6 +23,12 @@ This document records the verified state of `crime-data-model` following initial
 - `annotation_pilot/pilot_relationships_template.csv`: Relationship triplet schema; contains 4 `ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH` rows for `pilot_f01`, blank placeholders for `pilot_f02`–`pilot_f05`.
 - `annotation_pilot/pilot_temporal_actions_template.csv`: Temporal action schema; contains 8 `ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH` intervals (`act_001`–`act_008`) spanning frames 45–81.
 
+### Schema, Vocabulary & Validation Package (`src/crime_scene_graph/`)
+- `src/crime_scene_graph/schema.py`: Generic `ObjectRecord`, `RelationshipRecord`, `TemporalActionRecord`, `BoundingBox`, `Provenance`, `ReviewStatus`, `OcclusionLevel`, and `Visibility` definitions supporting arbitrary categories/predicates/actions and extensible metadata.
+- `src/crime_scene_graph/vocabulary.py`: Configurable, independently versioned `VocabularyProfile` (`generic` open-world profile and `pilot_v1` strict pilot profile preserving `ANNOTATION_GUIDE.md`).
+- `src/crime_scene_graph/validation.py` & `src/crime_scene_graph/cli.py`: Structural, bounding-box, temporal, cross-table entity reference, duplicate ID, provenance/review-status ground-truth protection, illustrative-row detection, and profile-aware vocabulary validation.
+- `tests/test_schema_and_validation.py`: 11 unit tests covering generic and strict pilot validation, error cases, empty files, and read-only pilot template checks.
+
 ### Local Data & Environment Findings (Excluded from Git)
 - `videos/Assault018_x264.mp4` (~1.06 MB, 320×240, 30 FPS, ~12s).
 - `frames/` and `intermediate_frames/` (plus `intermediate_frames/frame_076_t2.533s.zip`).
@@ -53,8 +59,7 @@ This document records the verified state of `crime-data-model` following initial
 ## 3. What Remains Unimplemented
 
 1. Ground-truth completion of the 5-frame pilot CSVs (`pilot_f01`–`pilot_f05`).
-2. Schema validation script for `annotation_pilot/` CSVs.
-3. Automated object detection (e.g., YOLO) and cross-frame tracking (e.g., ByteTrack) for stable `entity_id` assignment.
+2. Automated object detection (e.g., YOLO) and cross-frame tracking (e.g., ByteTrack) for stable `entity_id` assignment.
 4. Automated attribute/posture estimation and uncertainty/confidence scoring.
 5. Automated Subject–Predicate–Object scene graph generation and temporal action interval detection.
 6. Schema validation, annotated frame/video visualization, and unified CSV/JSON/Excel export pipeline.

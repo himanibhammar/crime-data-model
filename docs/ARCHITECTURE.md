@@ -33,6 +33,13 @@ This document describes the current frame-extraction/pilot foundation and the **
 
 ## Component Breakdown
 
+### 0. Generic Schema & Vocabulary Profiles `[IMPLEMENTED]`
+- **Modules**: `src/crime_scene_graph/schema.py`, `src/crime_scene_graph/vocabulary.py`, `src/crime_scene_graph/validation.py`, `src/crime_scene_graph/cli.py`.
+- **Generic Schema vs. Pilot Profile**:
+  - The **Generic Dataset Schema** (`generic` profile) imposes no closed-world restriction on object `category`/`label`, relationship `predicate`, or `action_label`, enabling arbitrary surveillance scenes and open-vocabulary detectors.
+  - The **Pilot Vocabulary Profile** (`pilot_v1`) enforces the controlled vocabulary of `annotation_pilot/ANNOTATION_GUIDE.md` only when explicitly selected.
+  - **Ground-Truth Protection**: Distinguishes `model_prediction`, `human_annotation`, `human_reviewed`, `adjudicated_ground_truth`, and `illustrative_example`, blocking unreviewed model predictions or illustrative rows from being marked as approved ground truth.
+
 ### 1. Video Ingestion & Frame Extraction `[IMPLEMENTED]`
 - **Modules**: `scripts/extract_frames.py`, `scripts/find_action.py`, `scripts/extract_interaction_frames.py`, `scripts/generate_contact_sheet.py`, `scripts/inspect_frames.py`.
 - **Outputs**: Raw JPEGs, CSV manifests (`frame_manifest.csv`, `action_scan_manifest.csv`, `manifest.csv`), contact sheets, and preview clips.

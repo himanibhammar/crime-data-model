@@ -31,13 +31,25 @@ The long-term objective is to automate the extraction and structuring of surveil
 
 ## Current Development Status
 
-**Current Stage**: Stage 0 — Repository Initialization, Frame Extraction & 5-Frame Pilot Design.
+**Current Stage**: Stage 1B — Isolated GPU Environment, Generic Annotation Schema & Validation Foundation.
 
 - **Implemented**:
   - Frame extraction, contact sheet generation, frame-to-frame similarity metrics, coarse/dense temporal action scanning, interaction-window extraction, and an interactive OpenCV frame viewer (`scripts/`).
   - 5-frame annotation pilot pack (`annotation_pilot/`), including the controlled vocabulary, annotation guide, staged pilot images, and CSV templates (containing illustrative example rows marked `ILLUSTRATIVE_EXAMPLE_NOT_GROUND_TRUTH`).
+  - Generic, open-world annotation schemas (`src/crime_scene_graph/schema.py`), configurable vocabulary profiles (`src/crime_scene_graph/vocabulary.py` with `generic` and `pilot_v1`), validation engine & CLI (`src/crime_scene_graph/validation.py`, `src/crime_scene_graph/cli.py`), and unit tests (`tests/test_schema_and_validation.py`).
 - **Not Yet Implemented**:
   - Automated object detection, multi-object tracking, posture/attribute classification, scene graph relationship generation, temporal action detection, and unified CSV/JSON/Excel export automation.
+
+### Schema & Vocabulary Separation
+- **Generic Dataset Schema (`generic` profile)**: Supports arbitrary object categories, labels, relationship predicates, temporal action labels, model provenance (`model_prediction`, `human_annotation`, `human_reviewed`, `adjudicated_ground_truth`), review status, and extensible metadata without hardcoding fixed object classes.
+- **Pilot Vocabulary Profile (`pilot_v1`)**: Preserves the strict controlled vocabulary from `annotation_pilot/ANNOTATION_GUIDE.md` as an optional, versioned profile rather than a global system constraint.
+
+To run tests and validate the pilot templates:
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+$env:PYTHONPATH="src"
+.\.venv\Scripts\python.exe -m crime_scene_graph.cli --objects annotation_pilot/pilot_objects_template.csv --relationships annotation_pilot/pilot_relationships_template.csv --actions annotation_pilot/pilot_temporal_actions_template.csv --profile pilot_v1
+```
 
 See [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) for a full inventory and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the planned pipeline.
 
